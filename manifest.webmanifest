@@ -1,0 +1,10 @@
+{
+  "name": "2027 上海・安吉 獨旅手冊",
+  "short_name": "滬安獨旅2027",
+  "description": "2027/01/23–01/29 上海與安吉 商務辦事・前沿科技・高山滑雪獨旅互動行程手冊",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070C18",
+  "theme_color": "#0EA5E9",
+  "lang": "zh-Hant"
+}

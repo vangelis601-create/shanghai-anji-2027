@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-mode="alpine">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0EA5E9" id="metaThemeColor" />
+  <meta name="description" content="2027 上海・安吉 7天6夜｜商務辦事・前沿科技・高山滑雪獨旅互動手冊（含雙軌天氣應變切換、4+1+1 住宿與分流追蹤、裝備與搶票檢核表）" />
+  <title>2027 上海・安吉 7天6夜｜商務辦事・前沿科技・高山滑雪獨旅手冊</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient atmosphere -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Top Sticky App Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3 4 8l5 5 5-5-6-5Z" />
+            <path d="m14 9 3-3 5 6-5 6-3-3" />
+            <path d="M2 21h20" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">滬安獨旅 2027</span>
+          <span class="brand-sub tabular">01/23 – 01/29 · 7D6N</span>
+        </div>
+      </div>
+
+      <!-- Desktop primary nav -->
+      <nav class="desktop-nav" aria-label="主導覽">
+        <button class="nav-pill active" data-view="itinerary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          每日行程
+        </button>
+        <button class="nav-pill" data-view="stay" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          住宿與行李
+        </button>
+        <button class="nav-pill" data-view="checklist" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          裝備與清單
+          <span class="nav-badge tabular" id="navCheckBadge">0%</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="missionBtn" type="button" title="東海證券任務清單" aria-label="開啟東海證券核心任務清單">
+          <span class="pulse-dot crimson"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" title="切換深淺色主題" aria-label="切換深淺色主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+    <!-- PINNED PRIMARY MISSION BANNER -->
+    <section class="mission-banner" aria-label="核心商務任務提醒">
+      <div class="mission-left">
+        <div class="mission-eyebrow">
+          <span class="badge badge-crimson">核心任務 PRIORITY</span>
+          <span class="badge badge-gold tabular">Day 3 · 01/25 (一) 09:30</span>
+          <span class="badge badge-outline-amber tabular">備案緩衝：Day 4 上午</span>
+        </div>
+        <h2 class="mission-title">東海證券（上海營業部）臨櫃辦事</h2>
+        <p class="mission-desc">
+          09:30 前抵達營業部辦理；同日 <strong class="tabular">12:00 PM</strong> 為安吉民宿免費取消與天氣決策截止線（若強降雨且 &gt;6°C，立即啟動太倉室內雪場模式）。
+        </p>
+      </div>
+      <div class="mission-right">
+        <div class="mission-status-grid">
+          <div class="mission-mini-card" id="missionIdSummary">
+            <span class="mini-label">臨櫃證件就緒</span>
+            <span class="mini-value tabular" id="missionIdCount">0 / 4</span>
+          </div>
+          <div class="mission-mini-card decision-card">
+            <span class="mini-label">天氣決策截止</span>
+            <span class="mini-value tabular">01/25 12:00</span>
+          </div>
+        </div>
+        <button class="btn-mission" id="openMissionDrawer" type="button">
+          查看證件與決策表
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- HERO HEADER & QUICK METRICS -->
+    <section class="hero-card" aria-label="行程總覽">
+      <div class="hero-motif" aria-hidden="true">
+        <svg viewBox="0 0 600 180" preserveAspectRatio="xMidYMax slice">
+          <!-- Alpine peaks + Shanghai Lujiazui minimal vector silhouette -->
+          <path class="motif-ridge-back" d="M0 155 L75 95 L130 130 L215 58 L290 120 L350 85 L430 138 L520 75 L600 130 L600 180 L0 180 Z" />
+          <path class="motif-ridge-front" d="M0 165 L95 115 L165 148 L245 92 L325 140 L395 110 L470 152 L545 102 L600 142 L600 180 L0 180 Z" />
+          <!-- Minimal skyline towers on right -->
+          <g class="motif-skyline">
+            <rect x="478" y="88" width="9" height="92" rx="1"/>
+            <rect x="492" y="68" width="12" height="112" rx="1"/>
+            <path d="M510 180 L515 48 L522 180 Z"/>
+            <rect x="528" y="96" width="14" height="84" rx="1"/>
+            <circle cx="556" cy="92" r="5"/>
+            <line x1="556" y1="68" x2="556" y2="180" stroke-width="2"/>
+            <circle cx="556" cy="118" r="8"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-top-row">
+          <div class="hero-title-group">
+            <div class="hero-eyebrow tabular">
+              <span>2027/01/23 (六) – 2027/01/29 (五)</span>
+              <span class="dot-sep">•</span>
+              <span>獨旅行動手冊</span>
+            </div>
+            <h1 class="hero-title">2027 上海・安吉 7天6夜<br class="hero-br" /><span>商務辦事・前沿科技・高山滑雪獨旅手冊</span></h1>
+          </div>
+          <div class="countdown-cluster" id="countdownCluster" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Quick Metric Alerts -->
+        <div class="metrics-strip">
+          <div class="metric-pill metric-flight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            <div>
+              <span class="metric-label">回程航班警戒</span>
+              <strong class="metric-val tabular">01/29 12:05 PVG｜08:30 準時出發 · 10:00 抵機場</strong>
+            </div>
+          </div>
+          <div class="metric-pill metric-hsr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="15" rx="4"/><path d="M4 11h16M8 18l-2 3M16 18l2 3M8 15h.01M16 15h.01"/></svg>
+            <div>
+              <span class="metric-label">高鐵搶票鬧鐘</span>
+              <strong class="metric-val tabular">01/13 去程 09:56｜01/14 回程 16:09</strong>
+            </div>
+          </div>
+          <div class="metric-pill metric-hotel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 16h20"/></svg>
+            <div>
+              <span class="metric-label">住宿架構</span>
+              <strong class="metric-val tabular" id="heroStayMetric">4+1+1 分段｜全季 ⇄ 安吉雲上草原</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gear Loadout Badges -->
+        <div class="gear-badges" aria-label="攝影裝備配置">
+          <span class="gear-label">拍攝裝備</span>
+          <span class="gear-chip chip-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="3"/></svg>
+            DJI Osmo Action 6（防水／滑雪・雨戰）
+          </span>
+          <span class="gear-chip chip-violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            DJI Osmo Pocket 4P（低光／展覽夜拍）
+          </span>
+          <span class="gear-chip chip-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 7a4 4 0 0 1 4-4m14 4a4 4 0 0 0-4-4M3 17a4 4 0 0 0 4 4m14-4a4 4 0 0 1-4 4"/></svg>
+            DJI Flip（僅上海之魚航拍・安吉禁飛）
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL-TRACK WEATHER CONTINGENCY SWITCHER -->
+    <section class="mode-switcher-card" aria-label="雙軌天氣應變模式切換">
+      <div class="mode-info">
+        <div class="mode-title-row">
+          <span class="mode-kicker">雙軌天氣應變系統</span>
+          <span class="mode-affected-badge" id="modeAffectedBadge">連動更新 Day 4 晚 / Day 5 / Day 6 / 住宿</span>
+        </div>
+        <p class="mode-desc" id="modeActiveSummary">
+          目前顯示：<strong>安吉雲上草原高山真雪優先</strong>。Day 4 晚執行輕裝分流，Day 5–6 搭乘高鐵往返安吉，01/28 下午返滬湯泉放鬆。
+        </p>
+      </div>
+      <div class="segmented-control" role="radiogroup" aria-label="切換天氣模式">
+        <div class="segmented-slider" id="modeSlider" aria-hidden="true"></div>
+        <button class="seg-btn active" type="button" role="radio" aria-checked="true" data-mode="alpine">
+          <span class="seg-icon" aria-hidden="true">☀️</span>
+          <span class="seg-text">
+            <strong>晴朗 / 微雪模式</strong>
+            <small>安吉高山滑雪優先</small>
+          </span>
+        </button>
+        <button class="seg-btn" type="button" role="radio" aria-checked="false" data-mode="rain">
+          <span class="seg-icon" aria-hidden="true">🌧️</span>
+          <span class="seg-text">
+            <strong>雨天備案模式</strong>
+            <small>太倉室內雪場 + 上博東館・3D列印</small>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW: ITINERARY -->
+    <section class="view-section active" id="view-itinerary" aria-label="每日行程時間軸">
+      <!-- Day Selector Tabs -->
+      <div class="day-tabs-wrap">
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="選擇行程日期"></div>
+      </div>
+
+      <!-- Tag Filter & Expand Controls -->
+      <div class="itinerary-toolbar">
+        <div class="filter-chips" id="filterChips" role="group" aria-label="篩選行程類型"></div>
+        <div class="toolbar-actions">
+          <button class="ghost-btn" id="toggleAllCards" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+            <span>全部展開</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Selected Day Summary Header + Timeline -->
+      <div id="dayContent" class="day-content"></div>
+
+      <!-- Bottom Day Navigation -->
+      <div class="day-pager" id="dayPager"></div>
+    </section>
+
+    <!-- VIEW: ACCOMMODATION & LUGGAGE TRACKER -->
+    <section class="view-section" id="view-stay" aria-label="4+1+1 分段住宿與行李分流追蹤">
+      <div id="stayContent"></div>
+    </section>
+
+    <!-- VIEW: SKI GEAR & PRE-TRIP CHECKLISTS -->
+    <section class="view-section" id="view-checklist" aria-label="滑雪裝備與行前檢核表">
+      <div id="checklistContent"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p>2027 上海・安吉獨旅互動手冊 · 所有勾選進度與模式偏好皆自動儲存於瀏覽器本機（離線可用）。</p>
+      <p class="footer-sub tabular">關鍵日期提醒：01/13 去程搶票 • 01/14 回程搶票 • 01/25 09:30 東海證券 • 01/25 12:00 天氣決策 • 01/29 12:05 PVG 起飛</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="行動版主導覽">
+    <button class="mob-nav-btn active" data-view="itinerary" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>行程</span>
+    </button>
+    <button class="mob-nav-btn" data-view="stay" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      <span>住宿行李</span>
+    </button>
+    <button class="mob-nav-btn" data-view="checklist" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>清單</span>
+      <span class="mob-badge tabular" id="mobCheckBadge">0%</span>
+    </button>
+  </nav>
+
+  <!-- Mission & Weather Decision Drawer Modal -->
+  <div class="modal-backdrop" id="missionModal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="missionModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-crimson">CORE MISSION CHECKLIST</span>
+          <h3 id="missionModalTitle">東海證券臨櫃 ＆ 安吉天氣決策表</h3>
+        </div>
+        <button class="icon-btn" id="closeMissionModal" type="button" aria-label="關閉視窗">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="missionModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
